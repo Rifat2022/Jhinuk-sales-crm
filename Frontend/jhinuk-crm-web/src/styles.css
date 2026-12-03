@@ -1,0 +1,51 @@
+/* Layer order: PrimeNG component styles sit between Tailwind base and utilities so utilities can override them. */
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+@import 'primeicons/primeicons.css';
+
+@theme {
+  --font-sans: 'Inter', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #0d9488;
+  --color-brand-dark: #0f766e;
+  --color-brand-soft: #ccfbf1;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-canvas: #f1f5f9;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-canvas text-ink font-sans; margin: 0; overscroll-behavior-y: none; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white p-4 shadow-sm; }
+  .card-title { @apply mb-3 text-base font-semibold text-ink; }
+  .page { @apply mx-auto w-full max-w-7xl p-3 sm:p-4 lg:p-6; }
+  .page-head { @apply mb-4 flex flex-wrap items-center justify-between gap-3; }
+  .page-title { @apply text-xl font-bold text-ink lg:text-2xl; }
+  .muted { @apply text-sm text-muted; }
+  .field { @apply flex flex-col gap-1; }
+  .field > label { @apply text-sm font-medium text-slate-700; }
+  .field-error { @apply text-xs text-red-600; }
+  .grid-form { @apply grid grid-cols-1 gap-4 sm:grid-cols-2; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .kpi { @apply rounded-2xl bg-white p-4 shadow-sm border border-line; }
+  .kpi-value { @apply text-2xl font-bold text-ink; }
+  .kpi-label { @apply text-xs uppercase tracking-wide text-muted; }
+  /* Android-style launcher tile used on the mobile "More" screen. */
+  .app-tile { @apply flex flex-col items-center gap-2 rounded-2xl p-2 text-center text-xs font-medium text-slate-700 active:scale-95 transition; }
+  .app-tile-icon { @apply flex h-14 w-14 items-center justify-center rounded-2xl text-2xl text-white shadow-md; }
+  .list-row { @apply flex items-center gap-3 border-b border-line px-3 py-3 last:border-b-0 active:bg-slate-50; }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+}
+
+/* Full-width inputs inside forms. */
+.field .p-inputtext, .field .p-select, .field .p-multiselect, .field .p-datepicker, .field .p-inputnumber,
+.field .p-password, .field .p-textarea, .field .p-autocomplete { width: 100%; }
+.field .p-password-input, .field .p-inputnumber-input { width: 100%; }

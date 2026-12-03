@@ -1,0 +1,42 @@
+# ---- .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+coverage*/
+
+# Machine-specific secrets (connection string, first admin password, signing keys)
+Backend/Jhinuk.WebApi/appsettings.Local.json
+Backend/Jhinuk.WebApi/appsettings.Production.json
+**/secrets.json
+
+# Uploaded files and runtime data
+Backend/Jhinuk.WebApi/wwwroot/uploads/
+App_Data/
+logs/
+*.log
+
+# Publish output
+publish/
+*.zip
+
+# ---- Node / Angular (the frontend has its own .gitignore too)
+node_modules/
+.angular/
+Frontend/jhinuk-crm-web/dist/
+
+# ---- Android (Capacitor) build output; the android/ project itself is committed
+Frontend/jhinuk-crm-web/android/app/build/
+Frontend/jhinuk-crm-web/android/build/
+Frontend/jhinuk-crm-web/android/.gradle/
+Frontend/jhinuk-crm-web/android/local.properties
+*.keystore
+*.jks
+
+# ---- OS / editors
+.DS_Store
+Thumbs.db
+.idea/

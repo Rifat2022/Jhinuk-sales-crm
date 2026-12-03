@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Jhinuk.Domain/Jhinuk.Domain.csproj" />
+  <Project Path="Jhinuk.Application/Jhinuk.Application.csproj" />
+  <Project Path="Jhinuk.Infrastructure/Jhinuk.Infrastructure.csproj" />
+  <Project Path="Jhinuk.WebApi/Jhinuk.WebApi.csproj" />
+  <Project Path="Jhinuk.Tests/Jhinuk.Tests.csproj" />
+</Solution>

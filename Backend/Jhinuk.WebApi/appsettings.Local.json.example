@@ -1,0 +1,9 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=jhinuk_crm;Username=postgres;Password=CHANGE_ME"
+  },
+  "Seed": {
+    "SuperAdmin": { "Email": "admin@jhinuk.local", "Password": "CHANGE_ME", "FullName": "Super Admin" },
+    "DemoUserPassword": "CHANGE_ME"
+  }
+}
