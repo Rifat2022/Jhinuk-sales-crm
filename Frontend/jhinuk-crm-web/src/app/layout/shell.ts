@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MenuItem as PrimeMenuItem } from 'primeng/api';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
@@ -134,7 +134,6 @@ export class Shell {
   protected readonly menu = inject(MenuAccess);
   protected readonly badge = inject(NotificationBadge);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
 
   protected readonly title = signal('Jhinuk CRM');
@@ -150,7 +149,7 @@ export class Shell {
   constructor() {
     this.badge.start();
     inject(DestroyRef).onDestroy(() => this.badge.stop());
-    this.updateHeader();
+    // The shell is created while the first navigation is still running; NavigationEnd (below) sets the header then.
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe(() => {
@@ -165,9 +164,9 @@ export class Shell {
   }
 
   private updateHeader(): void {
-    let r = this.route;
+    let r = this.router.routerState.snapshot.root;
     while (r.firstChild) r = r.firstChild;
-    const data = r.snapshot.data;
+    const data = r.data ?? {};
     this.title.set((data['title'] as string) ?? 'Jhinuk CRM');
     this.showBack.set(!!data['back']);
   }

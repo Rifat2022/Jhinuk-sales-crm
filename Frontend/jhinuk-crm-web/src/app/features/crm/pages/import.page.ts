@@ -200,7 +200,8 @@ export class ImportPage implements OnInit, OnDestroy {
 
   private started(j: ImportJob): void {
     this.busy.set(false);
-    this.notify.success(j.status === 'Completed' ? `${j.created} leads imported, ${j.duplicates} duplicates skipped` : 'Import started');
+    if (j.status === 'Failed') this.notify.error(j.error ?? 'Import failed', 'Import failed');
+    else this.notify.success(j.status === 'Completed' ? `${j.created} leads imported, ${j.duplicates} duplicates skipped` : 'Import started');
     this.lookups.load(true).subscribe();
     this.loadJobs();
   }

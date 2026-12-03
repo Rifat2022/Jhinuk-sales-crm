@@ -146,7 +146,7 @@ try
     }
 
     app.UseSerilogRequestLogging(o => o.GetLevel = (ctx, _, ex) =>
-        ex is not null || ctx.Response.StatusCode >= 500 ? Serilog.Events.LogEventLevel.Error
+        ctx.Response.StatusCode >= 500 ? Serilog.Events.LogEventLevel.Error
         : ctx.Request.Path.StartsWithSegments("/uploads") || ctx.Request.Path.StartsWithSegments("/health") ? Serilog.Events.LogEventLevel.Verbose
         : Serilog.Events.LogEventLevel.Information);
 

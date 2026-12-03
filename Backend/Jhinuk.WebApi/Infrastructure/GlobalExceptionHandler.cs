@@ -54,6 +54,7 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
     private static string DuplicateMessage(PostgresException pg)
     {
         var constraint = pg.ConstraintName ?? string.Empty;
+        if (constraint.Contains("employee_code")) return "This employee code is already used by another user.";
         if (constraint.Contains("code")) return "This code is already in use.";
         if (constraint.Contains("email")) return "This email is already in use.";
         if (constraint.Contains("phone")) return "This mobile number is already in use.";

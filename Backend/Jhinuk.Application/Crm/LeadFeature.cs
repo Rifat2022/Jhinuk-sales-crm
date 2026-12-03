@@ -434,6 +434,7 @@ public sealed class LeadHandlers(
 }
 
 /// <summary>Business-day boundaries in Bangladesh time (UTC+6, no daylight saving).</summary>
+/// <summary>Business day boundaries in Bangladesh time (UTC+6), returned in UTC because PostgreSQL only accepts UTC.</summary>
 public static class CrmTime
 {
     public static readonly TimeSpan Offset = TimeSpan.FromHours(6);
@@ -441,7 +442,7 @@ public static class CrmTime
     public static DateTimeOffset StartOfToday(DateTimeOffset now)
     {
         var local = now.ToOffset(Offset);
-        return new DateTimeOffset(local.Date, Offset);
+        return new DateTimeOffset(local.Date, Offset).ToUniversalTime();
     }
 
     public static DateTimeOffset EndOfToday(DateTimeOffset now) => StartOfToday(now).AddDays(1);

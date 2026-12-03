@@ -38,6 +38,12 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     {
         base.OnModelCreating(builder);
         builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+
+        // Guid keys are created in code (UUIDv7). Without this EF treats a new child added through a navigation
+        // (e.g. lead.Activities.Add) as an existing row and issues an UPDATE instead of an INSERT.
+        foreach (var entity in builder.Model.GetEntityTypes())
+            if (entity.FindPrimaryKey() is { Properties: [{ ClrType: var t } key] } && t == typeof(Guid))
+                key.ValueGenerated = Microsoft.EntityFrameworkCore.Metadata.ValueGenerated.Never;
     }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)

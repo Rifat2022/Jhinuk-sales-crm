@@ -52,8 +52,8 @@ public sealed class CrmDashboardHandler(IApplicationDbContext db, CrmAccess acce
             .OrderBy(g => g.Key.SortOrder)
             .Select(g => new CountItemDto(g.Key.StatusId, g.Key.Name, g.Key.Color, g.Count())).ToListAsync(ct);
         var bySource = await leads.GroupBy(l => new { l.SourceId, l.Source.Name, l.Source.Color })
-            .Select(g => new CountItemDto(g.Key.SourceId, g.Key.Name, g.Key.Color, g.Count()))
-            .OrderByDescending(c => c.Count).ToListAsync(ct);
+            .OrderByDescending(g => g.Count())
+            .Select(g => new CountItemDto(g.Key.SourceId, g.Key.Name, g.Key.Color, g.Count())).ToListAsync(ct);
 
         // Daily trend, bucketed in Bangladesh time.
         var leadDates = await leads.Where(l => l.CreatedAt >= from).Select(l => l.CreatedAt).ToListAsync(ct);

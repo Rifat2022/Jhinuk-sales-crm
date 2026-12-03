@@ -26,7 +26,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.FollowUp", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -130,7 +129,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.Lead", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -358,7 +356,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.LeadActivity", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -432,7 +429,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.LeadImportJob", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -532,7 +528,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.LeadSource", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -581,7 +576,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Crm.LeadStatus", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -641,7 +635,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.AppModule", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -693,7 +686,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.ApplicationRole", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -739,7 +731,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -1032,7 +1023,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.OtpCode", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -1082,7 +1072,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.Permission", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -1128,7 +1117,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -1220,7 +1208,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Identity.UserSession", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -1414,7 +1401,6 @@ namespace Jhinuk.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("Jhinuk.Domain.Platform.Notification", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
